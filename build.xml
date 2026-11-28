@@ -348,6 +348,33 @@
         <!-- No calling netty verification (no caller class) -->
     </target>
 
-    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty"/>
+    <target name="verify-sizeof" depends="jar-repackage">
+        <fail message="Verification failed: Sizeof classes were not found in package st.extreme.sizeof in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.sizeof.RamUsageEstimator" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.sizeof.ObjectTree" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.sizeof.BlackMagic" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Sizeof classes were still found in package com.carrotsearch.sizeof in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="com.carrotsearch.sizeof.RamUsageEstimator" classpath="deployment/result.jar"/>
+                    <available classname="com.carrotsearch.sizeof.ObjectTree" classpath="deployment/result.jar"/>
+                    <available classname="com.carrotsearch.sizeof.BlackMagic" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-sizeof-caller" classname="st.extreme.anttasks.VerifySizeofCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-sizeof-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Sizeof"/>
+    </target>
+
+    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof"/>
 
 </project>
