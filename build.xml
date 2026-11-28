@@ -119,6 +119,8 @@
             <zipfileset src="lib/netty-transport-native-unix-common-4.2.21.Final.jar" excludes="META-INF/**"/>
             <!-- this repackage rule should applu for every netty jar -->
             <rule pattern="io.netty.**" result="st.extreme.netty.@1"/>
+            <zipfileset src="lib/java-sizeof-0.0.5.jar"/>
+            <rule pattern="com.carrotsearch.sizeof.**" result="st.extreme.sizeof.@1"/>
             <zipfileset src="lib/jline-4.7.0.jar"/>
             <!-- no repackage rule for jline -->
         </jarjar>
