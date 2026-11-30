@@ -1,30 +1,30 @@
 <component name="libraryTable">
   <library name="lib">
     <CLASSES>
-      <root url="jar://$PROJECT_DIR$/lib/bcpkix-jdk18on-1.87.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/antlr-runtime-3.5.3.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/byte-buddy-1.17.8.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/jline-4.7.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/jarjar-1.18.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/commons-compress-1.28.0.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-engine-6.0.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/asm-9.11.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/ant-jarjar-1.18.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/asm-commons-9.11.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/apiguardian-api-1.1.2.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/ant-1.10.18.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/junit-platform-launcher-6.1.3.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/junit-platform-commons-6.0.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/assertj-core-3.27.6.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-api-6.0.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/bcprov-jdk18on-1.87.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/ant-jarjar-1.18.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/antlr-runtime-3.5.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/apiguardian-api-1.1.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/asm-9.11.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/asm-commons-9.11.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/asm-util-9.11.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/junit-platform-engine-6.0.1.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/opentest4j-1.3.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/assertj-core-3.27.6.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/bcpkix-jdk18on-1.87.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/bcprov-jdk18on-1.87.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/byte-buddy-1.17.8.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/commons-compress-1.28.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/commons-io-2.22.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/failureaccess-1.0.3.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/guava-33.8.0-jre.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/icu4j-79.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jarjar-1.18.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/java-sizeof-0.0.5.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jline-4.7.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-api-6.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-engine-6.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/junit-platform-commons-6.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/junit-platform-engine-6.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/junit-platform-launcher-6.1.3.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/netty-buffer-4.2.21.Final.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/netty-codec-base-4.2.21.Final.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/netty-common-4.2.21.Final.jar!/" />
@@ -32,7 +32,7 @@
       <root url="jar://$PROJECT_DIR$/lib/netty-resolver-4.2.21.Final.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/netty-transport-4.2.21.Final.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/netty-transport-native-unix-common-4.2.21.Final.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/java-sizeof-0.0.5.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/opentest4j-1.3.0.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
