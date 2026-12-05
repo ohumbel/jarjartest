@@ -121,6 +121,11 @@
             <rule pattern="io.netty.**" result="st.extreme.netty.@1"/>
             <zipfileset src="lib/java-sizeof-0.0.5.jar"/>
             <rule pattern="com.carrotsearch.sizeof.**" result="st.extreme.sizeof.@1"/>
+            <zipfileset src="lib/xercesImpl-2.12.2.jar" excludes="META-INF/services/*, org/w3c/**"/>
+            <rule pattern="org.apache.xml.**" result="st.extreme.apache.xml.@1"/>
+            <rule pattern="org.apache.xerces.**" result="st.extreme.apache.xerces.@1"/>
+            <rule pattern="org.apache.wml.**" result="st.extreme.apache.wml.@1"/>
+            <rule pattern="org.apache.html.**" result="st.extreme.apache.html.@1"/>
             <zipfileset src="lib/jline-4.7.1.jar"/>
             <!-- no repackage rule for jline -->
         </jarjar>
@@ -375,6 +380,37 @@
         <verify-sizeof-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Sizeof"/>
     </target>
 
-    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof"/>
+    <target name="verify-xerces" depends="jar-repackage">
+        <fail message="Verification failed: Xerces classes were not found in packages st.extreme.apache.* in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.apache.xerces.parsers.SAXParser" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.xerces.dom.DocumentImpl" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.xml.serialize.HTMLSerializer" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.wml.WMLElement" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.html.dom.HTMLLinkElementImpl" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Xerces classes were still found in packages org.apache.* in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.apache.xerces.parsers.SAXParser" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.xerces.dom.DocumentImpl" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.xml.serialize.HTMLSerializer" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.wml.WMLElement" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.html.dom.HTMLLinkElementImpl" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-xerces-caller" classname="st.extreme.anttasks.VerifyXercesCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-xerces-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Xerces"/>
+    </target>
+
+    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces"/>
 
 </project>
