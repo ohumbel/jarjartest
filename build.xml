@@ -97,6 +97,10 @@
             <!-- this is the initial jar - no direct repackaging rules -->
             <zipfileset src="lib/antlr-runtime-3.5.3.jar"/>
             <rule pattern="org.antlr.runtime.**" result="st.extreme.antlr.runtime.@1"/>
+            <zipfileset src="lib/asm-9.11.1.jar" excludes="module-info.class"/>
+            <zipfileset src="lib/asm-commons-9.11.1.jar" excludes="module-info.class"/>
+            <zipfileset src="lib/asm-util-9.11.1.jar" excludes="module-info.class"/>
+            <rule pattern="org.objectweb.asm.**" result="st.extreme.objectweb.asm.@1"/>
             <zipfileset src="lib/bcpkix-jdk18on-1.87.jar" excludes="META-INF/**"/>
             <zipfileset src="lib/bcprov-jdk18on-1.87.jar" excludes="META-INF/**"/>
             <rule pattern="org.bouncycastle.**" result="st.extreme.bouncycastle.@1"/>
@@ -411,6 +415,39 @@
         <verify-xerces-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Xerces"/>
     </target>
 
-    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces"/>
+    <target name="verify-asm" depends="jar-repackage">
+        <fail message="Verification failed: ASM classes were not found in package st.extreme.objectweb.asm in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.objectweb.asm.ClassWriter" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.ClassReader" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.commons.Method" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.commons.AdviceAdapter" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.util.Textifier" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.util.TraceMethodVisitor" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: ASM classes were still found in package org.objectweb.asm in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.objectweb.asm.ClassWriter" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.ClassReader" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.commons.Method" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.commons.AdviceAdapter" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.util.Textifier" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.util.TraceMethodVisitor" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-asm-caller" classname="st.extreme.anttasks.VerifyAsmCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-asm-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Asm"/>
+    </target>
+
+    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces, verify-asm"/>
 
 </project>
