@@ -125,6 +125,13 @@
             <rule pattern="io.netty.**" result="st.extreme.netty.@1"/>
             <zipfileset src="lib/java-sizeof-0.0.5.jar"/>
             <rule pattern="com.carrotsearch.sizeof.**" result="st.extreme.sizeof.@1"/>
+            <!-- jnr / jffi: no repackage rules -->
+            <zipfileset src="lib/jffi-1.4.7.jar"/>
+            <zipfileset src="lib/jffi-1.4.7-native.jar"/>
+            <zipfileset src="lib/jnr-constants-0.11.4.jar"/>
+            <zipfileset src="lib/jnr-ffi-2.3.7.jar"/>
+            <zipfileset src="lib/jnr-netdb-1.2.0.jar"/>
+            <zipfileset src="lib/jnr-posix-3.2.9.jar"/>
             <zipfileset src="lib/xercesImpl-2.12.2.jar" excludes="META-INF/services/*, org/w3c/**"/>
             <rule pattern="org.apache.xml.**" result="st.extreme.apache.xml.@1"/>
             <rule pattern="org.apache.xerces.**" result="st.extreme.apache.xerces.@1"/>
@@ -448,6 +455,61 @@
         <verify-asm-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Asm"/>
     </target>
 
-    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces, verify-asm"/>
+    <target name="verify-as-is" depends="jar-repackage">
+        <fail message="Verification failed: As-is library classes or native resources were not found in original packages in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <!-- jffi -->
+                        <available classname="com.kenai.jffi.Foreign" classpath="deployment/result.jar"/>
+                        <available classname="com.kenai.jffi.Library" classpath="deployment/result.jar"/>
+                        <available classname="com.kenai.jffi.Type" classpath="deployment/result.jar"/>
+                        <!-- jffi-native -->
+                        <available resource="jni/Darwin/libjffi-1.2.jnilib" classpath="deployment/result.jar"/>
+                        <available resource="jni/x86_64-Linux/libjffi-1.2.so" classpath="deployment/result.jar"/>
+                        <available resource="jni/x86_64-Windows/jffi-1.2.dll" classpath="deployment/result.jar"/>
+                        <!-- jnr-constants -->
+                        <available classname="jnr.constants.Constant" classpath="deployment/result.jar"/>
+                        <available classname="jnr.constants.PlatformConstants" classpath="deployment/result.jar"/>
+                        <available classname="jnr.constants.platform.Errno" classpath="deployment/result.jar"/>
+                        <!-- jnr-ffi -->
+                        <available classname="jnr.ffi.LibraryLoader" classpath="deployment/result.jar"/>
+                        <available classname="jnr.ffi.Pointer" classpath="deployment/result.jar"/>
+                        <available classname="jnr.ffi.Struct" classpath="deployment/result.jar"/>
+                        <!-- jnr-netdb -->
+                        <available classname="jnr.netdb.Protocol" classpath="deployment/result.jar"/>
+                        <available classname="jnr.netdb.Service" classpath="deployment/result.jar"/>
+                        <available classname="jnr.netdb.ProtocolsDB" classpath="deployment/result.jar"/>
+                        <!-- jnr-posix -->
+                        <available classname="jnr.posix.POSIX" classpath="deployment/result.jar"/>
+                        <available classname="jnr.posix.POSIXFactory" classpath="deployment/result.jar"/>
+                        <available classname="jnr.posix.FileStat" classpath="deployment/result.jar"/>
+                        <!-- jline -->
+                        <available classname="org.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.terminal.TerminalBuilder" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.reader.LineReader" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.builtins.Commands" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: As-is library classes were unexpectedly found in rewritten st.extreme.* packages in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="st.extreme.com.kenai.jffi.Foreign" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jffi.Foreign" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.constants.Constant" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.ffi.LibraryLoader" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.netdb.Protocol" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.posix.POSIX" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.org.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No caller verification (no caller class) -->
+    </target>
+
+    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces, verify-asm, verify-as-is"/>
 
 </project>

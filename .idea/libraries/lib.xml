@@ -19,7 +19,13 @@
       <root url="jar://$PROJECT_DIR$/lib/icu4j-79.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/jarjar-1.18.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/java-sizeof-0.0.5.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jffi-1.4.7.jar!" />
+      <root url="jar://$PROJECT_DIR$/lib/jffi-1.4.7-native.jar!" />
       <root url="jar://$PROJECT_DIR$/lib/jline-4.7.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jnr-constants-0.11.4.jar!" />
+      <root url="jar://$PROJECT_DIR$/lib/jnr-ffi-2.3.7.jar!" />
+      <root url="jar://$PROJECT_DIR$/lib/jnr-netdb-1.2.0.jar!" />
+      <root url="jar://$PROJECT_DIR$/lib/jnr-posix-3.2.9.jar!" />
       <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-api-6.0.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/junit-jupiter-engine-6.0.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/junit-platform-commons-6.0.1.jar!/" />
