@@ -1,0 +1,375 @@
+<project name="verification" default="verify" basedir=".">
+
+    <import file="build.xml"/>
+
+    <target name="verify-unmodified" depends="jar-repackage">
+        <fail message="Verification failed: Unmodified class was not found in package st.extreme.initial in deployment/result.jar">
+            <condition>
+                <not>
+                    <available classname="st.extreme.initial.Unmodified" classpath="deployment/result.jar"/>
+                </not>
+            </condition>
+        </fail>
+    </target>
+
+    <target name="verify-antlr" depends="jar-repackage">
+        <fail message="Verification failed: ANTLR runtime classes were not found in package st.extreme.antlr.runtime in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.antlr.runtime.Parser" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.antlr.runtime.Lexer" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.antlr.runtime.tree.CommonTree" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: ANTLR runtime classes were still found in package org.antlr.runtime in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.antlr.runtime.Parser" classpath="deployment/result.jar"/>
+                    <available classname="org.antlr.runtime.Lexer" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-antlr-caller" classname="st.extreme.anttasks.VerifyAntlrCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-antlr-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Antlr"/>
+    </target>
+
+    <target name="verify-bouncycastle" depends="jar-repackage">
+        <fail message="Verification failed: Bouncy Castle classes were not found in package st.extreme.bouncycastle in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.bouncycastle.jce.provider.BouncyCastleProvider" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.bouncycastle.crypto.Digest" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.bouncycastle.asn1.ASN1Object" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.bouncycastle.cert.X509CertificateHolder" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.bouncycastle.cms.CMSSignedData" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.bouncycastle.pkcs.PKCS10CertificationRequest" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Bouncy Castle classes were still found in package org.bouncycastle in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.bouncycastle.jce.provider.BouncyCastleProvider" classpath="deployment/result.jar"/>
+                    <available classname="org.bouncycastle.crypto.Digest" classpath="deployment/result.jar"/>
+                    <available classname="org.bouncycastle.asn1.ASN1Object" classpath="deployment/result.jar"/>
+                    <available classname="org.bouncycastle.cert.X509CertificateHolder" classpath="deployment/result.jar"/>
+                    <available classname="org.bouncycastle.cms.CMSSignedData" classpath="deployment/result.jar"/>
+                    <available classname="org.bouncycastle.pkcs.PKCS10CertificationRequest" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No calling bouncycastle verification (only a _sslcerts.py file in jython does the import) -->
+    </target>
+
+    <target name="verify-commons-compress" depends="jar-repackage">
+        <fail message="Verification failed: Apache Commons Compress classes were not found in package st.extreme.apache.commons.compress in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.apache.commons.compress.archivers.ArchiveEntry" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.compress.archivers.ArchiveStreamFactory" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.compress.archivers.zip.ZipArchiveEntry" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.compress.archivers.tar.TarArchiveEntry" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.compress.compressors.CompressorStreamFactory" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Apache Commons Compress classes were still found in package org.apache.commons.compress in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.apache.commons.compress.archivers.ArchiveEntry" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.compress.archivers.ArchiveStreamFactory" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.compress.archivers.zip.ZipArchiveEntry" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.compress.archivers.tar.TarArchiveEntry" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.compress.compressors.CompressorStreamFactory" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-commons-compress-caller" classname="st.extreme.anttasks.VerifyCommonsCompressCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-commons-compress-caller jarfile="deployment/result.jar" classname="st.extreme.calling.CommonsCompress"/>
+    </target>
+
+    <target name="verify-commons-io" depends="jar-repackage">
+        <fail message="Verification failed: Apache Commons IO classes were not found in package st.extreme.apache.commons.io in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.apache.commons.io.IOUtils" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.io.FileUtils" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.io.FilenameUtils" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.io.input.AutoCloseInputStream" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.commons.io.output.ByteArrayOutputStream" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Apache Commons IO classes were still found in package org.apache.commons.io in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.apache.commons.io.IOUtils" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.io.FileUtils" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.io.FilenameUtils" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.io.input.AutoCloseInputStream" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.commons.io.output.ByteArrayOutputStream" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-commons-io-caller" classname="st.extreme.anttasks.VerifyCommonsIoCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-commons-io-caller jarfile="deployment/result.jar" classname="st.extreme.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream"/>
+    </target>
+
+    <target name="verify-google" depends="jar-repackage">
+        <fail message="Verification failed: Google classes were not found in package st.extreme.google in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.google.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.google.common.util.concurrent.internal.InternalFutures" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.google.common.base.CharMatcher" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.google.common.collect.ImmutableList" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.google.common.io.ByteStreams" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Google classes were still found in package com.google in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="com.google.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="deployment/result.jar"/>
+                    <available classname="com.google.common.util.concurrent.internal.InternalFutures" classpath="deployment/result.jar"/>
+                    <available classname="com.google.common.base.CharMatcher" classpath="deployment/result.jar"/>
+                    <available classname="com.google.common.collect.ImmutableList" classpath="deployment/result.jar"/>
+                    <available classname="com.google.common.io.ByteStreams" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-google-caller" classname="st.extreme.anttasks.VerifyGoogleCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-google-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Google"/>
+    </target>
+
+    <target name="verify-icu" depends="jar-repackage">
+        <fail message="Verification failed: ICU classes were not found in package st.extreme.icu in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.icu.text.StringPrep" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.icu.text.DateFormat" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.icu.util.ULocale" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.icu.util.Calendar" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.icu.util.TimeZone" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: ICU classes were still found in package com.ibm.icu in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="com.ibm.icu.text.StringPrep" classpath="deployment/result.jar"/>
+                    <available classname="com.ibm.icu.text.DateFormat" classpath="deployment/result.jar"/>
+                    <available classname="com.ibm.icu.util.ULocale" classpath="deployment/result.jar"/>
+                    <available classname="com.ibm.icu.util.Calendar" classpath="deployment/result.jar"/>
+                    <available classname="com.ibm.icu.util.TimeZone" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-icu-caller" classname="st.extreme.anttasks.VerifyIcuCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-icu-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Icu"/>
+    </target>
+
+    <target name="verify-netty" depends="jar-repackage">
+        <fail message="Verification failed: Netty classes were not found in package st.extreme.netty in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.netty.buffer.ByteBuf" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.handler.codec.ByteToMessageDecoder" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.util.HashedWheelTimer" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.handler.ssl.SslHandler" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.resolver.AddressResolver" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.channel.Channel" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.netty.channel.unix.DomainSocketAddress" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Netty classes were still found in package io.netty in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="io.netty.buffer.ByteBuf" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.handler.codec.ByteToMessageDecoder" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.util.HashedWheelTimer" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.handler.ssl.SslHandler" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.resolver.AddressResolver" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.channel.Channel" classpath="deployment/result.jar"/>
+                    <available classname="io.netty.channel.unix.DomainSocketAddress" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No calling netty verification (no caller class) -->
+    </target>
+
+    <target name="verify-sizeof" depends="jar-repackage">
+        <fail message="Verification failed: Sizeof classes were not found in package st.extreme.sizeof in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.sizeof.RamUsageEstimator" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.sizeof.ObjectTree" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.sizeof.BlackMagic" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Sizeof classes were still found in package com.carrotsearch.sizeof in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="com.carrotsearch.sizeof.RamUsageEstimator" classpath="deployment/result.jar"/>
+                    <available classname="com.carrotsearch.sizeof.ObjectTree" classpath="deployment/result.jar"/>
+                    <available classname="com.carrotsearch.sizeof.BlackMagic" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-sizeof-caller" classname="st.extreme.anttasks.VerifySizeofCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-sizeof-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Sizeof"/>
+    </target>
+
+    <target name="verify-xerces" depends="jar-repackage">
+        <fail message="Verification failed: Xerces classes were not found in packages st.extreme.apache.* in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.apache.xerces.parsers.SAXParser" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.xerces.dom.DocumentImpl" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.xml.serialize.HTMLSerializer" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.wml.WMLElement" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.apache.html.dom.HTMLLinkElementImpl" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: Xerces classes were still found in packages org.apache.* in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.apache.xerces.parsers.SAXParser" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.xerces.dom.DocumentImpl" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.xml.serialize.HTMLSerializer" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.wml.WMLElement" classpath="deployment/result.jar"/>
+                    <available classname="org.apache.html.dom.HTMLLinkElementImpl" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-xerces-caller" classname="st.extreme.anttasks.VerifyXercesCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-xerces-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Xerces"/>
+    </target>
+
+    <target name="verify-asm" depends="jar-repackage">
+        <fail message="Verification failed: ASM classes were not found in package st.extreme.objectweb.asm in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="st.extreme.objectweb.asm.ClassWriter" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.ClassReader" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.commons.Method" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.commons.AdviceAdapter" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.util.Textifier" classpath="deployment/result.jar"/>
+                        <available classname="st.extreme.objectweb.asm.util.TraceMethodVisitor" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: ASM classes were still found in package org.objectweb.asm in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="org.objectweb.asm.ClassWriter" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.ClassReader" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.commons.Method" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.commons.AdviceAdapter" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.util.Textifier" classpath="deployment/result.jar"/>
+                    <available classname="org.objectweb.asm.util.TraceMethodVisitor" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-asm-caller" classname="st.extreme.anttasks.VerifyAsmCallerTask">
+            <classpath refid="anttasks.classpath"/>
+        </taskdef>
+        <verify-asm-caller jarfile="deployment/result.jar" classname="st.extreme.calling.Asm"/>
+    </target>
+
+    <target name="verify-as-is" depends="jar-repackage">
+        <fail message="Verification failed: As-is library classes or native resources were not found in original packages in deployment/result.jar">
+            <condition>
+                <not>
+                    <and>
+                        <!-- jffi -->
+                        <available classname="com.kenai.jffi.Foreign" classpath="deployment/result.jar"/>
+                        <available classname="com.kenai.jffi.Library" classpath="deployment/result.jar"/>
+                        <available classname="com.kenai.jffi.Type" classpath="deployment/result.jar"/>
+                        <!-- jffi-native -->
+                        <available resource="jni/Darwin/libjffi-1.2.jnilib" classpath="deployment/result.jar"/>
+                        <available resource="jni/x86_64-Linux/libjffi-1.2.so" classpath="deployment/result.jar"/>
+                        <available resource="jni/x86_64-Windows/jffi-1.2.dll" classpath="deployment/result.jar"/>
+                        <!-- jnr-constants -->
+                        <available classname="jnr.constants.Constant" classpath="deployment/result.jar"/>
+                        <available classname="jnr.constants.PlatformConstants" classpath="deployment/result.jar"/>
+                        <available classname="jnr.constants.platform.Errno" classpath="deployment/result.jar"/>
+                        <!-- jnr-ffi -->
+                        <available classname="jnr.ffi.LibraryLoader" classpath="deployment/result.jar"/>
+                        <available classname="jnr.ffi.Pointer" classpath="deployment/result.jar"/>
+                        <available classname="jnr.ffi.Struct" classpath="deployment/result.jar"/>
+                        <!-- jnr-netdb -->
+                        <available classname="jnr.netdb.Protocol" classpath="deployment/result.jar"/>
+                        <available classname="jnr.netdb.Service" classpath="deployment/result.jar"/>
+                        <available classname="jnr.netdb.ProtocolsDB" classpath="deployment/result.jar"/>
+                        <!-- jnr-posix -->
+                        <available classname="jnr.posix.POSIX" classpath="deployment/result.jar"/>
+                        <available classname="jnr.posix.POSIXFactory" classpath="deployment/result.jar"/>
+                        <available classname="jnr.posix.FileStat" classpath="deployment/result.jar"/>
+                        <!-- jline -->
+                        <available classname="org.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.terminal.TerminalBuilder" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.reader.LineReader" classpath="deployment/result.jar"/>
+                        <available classname="org.jline.builtins.Commands" classpath="deployment/result.jar"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: As-is library classes were unexpectedly found in rewritten st.extreme.* packages in deployment/result.jar">
+            <condition>
+                <or>
+                    <available classname="st.extreme.com.kenai.jffi.Foreign" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jffi.Foreign" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.constants.Constant" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.ffi.LibraryLoader" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.netdb.Protocol" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jnr.posix.POSIX" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.org.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                    <available classname="st.extreme.jline.terminal.Terminal" classpath="deployment/result.jar"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No caller verification (no caller class) -->
+    </target>
+
+    <target name="verify" depends="verify-unmodified, verify-antlr, verify-bouncycastle, verify-commons-compress, verify-commons-io, verify-google, verify-icu, verify-netty, verify-sizeof, verify-xerces, verify-asm, verify-as-is"/>
+
+</project>
